@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ruzmetov Nosirjon</title>
+    <link rel="stylesheet" href="Blog.css" />
+    <script defer src="Blog.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/ogl@1.0.11/dist/ogl.umd.min.js"></script>
+
+</head>
+
+<body>
+    <!-- Background Light Rays -->
+    <div id="bgRays" class="bg-rays" aria-hidden="true"></div>
+
+    <!-- Top progress bar -->
+    <div class="progress" id="progress"></div>
+
+    <header class="header" id="top">
+        <nav class="nav">
+            <a class="brand" href="#top" aria-label="Go to top">
+                <span class="logo-dot"></span>
+                <h1 data-lang="title">Ruzmetov Nosirjon</h1>
+            </a>
+
+            <button class="burger" id="burger" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about" class="active" data-nav="about" data-lang="about">About</a></li>
+                <li><a href="#family" data-nav="family" data-lang="family">Family</a></li>
+                <li><a href="#education" data-nav="education" data-lang="education">Education</a></li>
+                <li><a href="#experience" data-nav="experience" data-lang="experience">Life Experience</a></li>
+                <li><a href="#contact" data-nav="contact" data-lang="contact">Get in Touch</a></li>
+            </ul>
+
+            <div class="nav-tools">
+                <div class="lang-switch">
+                    <select id="langSelect" aria-label="Select language">
+                        <option value="uz">🇺🇿 Uzbek</option>
+                        <option value="ru">🇷🇺 Russian</option>
+                        <option value="en" selected>🇬🇧 English</option>
+                    </select>
+                </div>
+
+                <button class="theme-btn" id="themeBtn" aria-label="Switch theme">🌙</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero section" id="about">
+        <div class="hero-inner">
+            <div class="hero-left">
+                <p class="pill">✨ <span data-lang="pill">Personal Portfolio</span></p>
+                <h2 data-lang="aboutme">About Me</h2>
+                <p class="hero-sub" data-lang="heroSub">
+                    I’m a student who loves programming, clean UI, and building useful things.
+                </p>
+
+                <div class="hero-actions">
+                    <a class="btn primary" href="#contact" data-lang="cta">Contact me</a>
+                    <a class="btn ghost" href="#education" data-lang="cta2">See my journey</a>
+                </div>
+
+                <div class="mini-stats">
+                    <div class="stat">
+                        <span class="stat-num" data-count="20">0</span>
+                        <span class="stat-label" data-lang="age">Age</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="3">0</span>
+                        <span class="stat-label" data-lang="languages">Languages</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-num" data-count="300" data-plus="true">0</span>
+                        <span class="stat-label" data-lang="coffee">Drunk Coffee Cups</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-right">
+                <div class="profile-card">
+                    <div class="avatar-wrap">
+                        <img id="profile-pic" src="Assets/images/partfoliRasm1.png" alt="Nosirjon Photo">
+                        <div class="ring"></div>
+                    </div>
+
+                    <div class="profile-text">
+                        <h3>Nosirjon</h3>
+                        <p class="surname">Ruzmetov</p>
+                        <p class="desc" data-lang="desc">Diligent student 👨‍💻</p>
+                    </div>
+
+                    <div class="chips">
+                        <span>#Programming</span>
+                        <span>#Reading</span>
+                        <span>#Boxing</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIKES -->
+    <section class="likes section">
+        <div class="section-head">
+            <h2 data-lang="likes">Things I Like</h2>
+            <p data-lang="likesSub">Small things that make me motivated every day.</p>
+        </div>
+
+        <div class="tags">
+            <span>#ActiveLifestyle</span>
+            <span>#Programming</span>
+            <span>#Reading</span>
+            <span>#Boxing</span>
+            <span>#SelfImprovement</span>
+        </div>
+    </section>
+
+    <!-- ABOUT GRID -->
+    <section class="about-section section" id="aboutGrid">
+        <div class="section-head">
+            <h2 data-lang="infoTitle">Quick Info</h2>
+            <p data-lang="infoSub">Tap a card to see more details.</p>
+        </div>
+
+        <div class="about-grid">
+            <button class="card animate" data-modal="nameModal">
+                <h3 data-lang="fullname">Full Name</h3>
+                <p>Ruzmetov Nosirjon Dilshodbek o‘g‘li</p>
+            </button>
+
+            <button class="card animate" data-modal="ageModal">
+                <h3 data-lang="age">Age</h3>
+                <p>20</p>
+            </button>
+
+            <button class="card animate" data-modal="dobModal">
+                <h3 data-lang="dob">Date of Birth</h3>
+                <p>2 December 2005</p>
+            </button>
+
+            <button class="card animate" data-modal="genderModal">
+                <h3 data-lang="gender">Gender</h3>
+                <p>Male</p>
+            </button>
+
+            <button class="card animate" data-modal="nationModal">
+                <h3 data-lang="nationality">Nationality</h3>
+                <p>Uzbek</p>
+            </button>
+
+            <button class="card animate" data-modal="locationModal">
+                <h3 data-lang="location">Location</h3>
+                <p>Tashkent, Uzbekistan</p>
+            </button>
+
+            <button class="card animate" data-modal="langsModal">
+                <h3 data-lang="languages">Languages</h3>
+                <p>Uzbek, Russian, English</p>
+            </button>
+
+            <button class="card animate" data-modal="coffeeModal">
+                <h3 data-lang="coffee">Drunk Coffee Cups</h3>
+                <p>300+</p>
+            </button>
+        </div>
+    </section>
+
+    <!-- FAMILY -->
+    <section class="section" id="family">
+        <div class="section-head">
+            <h2 data-lang="family">Family</h2>
+            <p data-lang="familySub">A short section about my family background.</p>
+        </div>
+
+        <div class="glass">
+            <p data-lang="familyText">
+                You can write a short description here (or add cards/photos).
+            </p>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section class="section" id="education">
+        <div class="section-head">
+            <h2 data-lang="education">Education</h2>
+            <p data-lang="eduSub">My learning path and key milestones.</p>
+        </div>
+
+        <div class="timeline">
+            <div class="t-item animate">
+                <div class="dot"></div>
+                <div class="t-content">
+                    <h4 data-lang="edu1">Web Development</h4>
+                    <p data-lang="edu1d">Studying HTML, CSS, JavaScript and modern UI.</p>
+                </div>
+            </div>
+
+            <div class="t-item animate">
+                <div class="dot"></div>
+                <div class="t-content">
+                    <h4 data-lang="edu2">Projects</h4>
+                    <p data-lang="edu2d">Building portfolio sites and interactive pages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+        <div class="section-head">
+            <h2 data-lang="experience">Life Experience</h2>
+            <p data-lang="expSub">What I’ve done and what I’m improving.</p>
+        </div>
+
+        <div class="cards-2">
+            <div class="glass animate">
+                <h4 data-lang="exp1">Discipline</h4>
+                <p data-lang="exp1d">Sports + consistent practice shape my mindset.</p>
+            </div>
+            <div class="glass animate">
+                <h4 data-lang="exp2">Problem Solving</h4>
+                <p data-lang="exp2d">I enjoy debugging and making clean solutions.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="comment section" id="contact">
+        <div class="section-head">
+            <h2 data-lang="contact">Get in Touch</h2>
+            <p data-lang="contactSub">Send a message — I’ll respond when I can.</p>
+        </div>
+
+        <form id="contactForm" autocomplete="on">
+            <input type="text" name="name" placeholder="Name" data-ph="phName" required>
+            <input type="email" name="email" placeholder="Email" data-ph="phEmail" required>
+            <textarea name="comment" placeholder="Comment..." data-ph="phComment" rows="5" required></textarea>
+            <button type="submit" data-lang="submit">Submit</button>
+            <p class="form-note" id="formNote" aria-live="polite"></p>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <div class="links">
+            <a href="#about" data-lang="about">About</a>
+            <a href="#contact" data-lang="contact">Contact</a>
+            <a href="#education" data-lang="education">Education</a>
+            <a href="#experience" data-lang="experience">Life Experience</a>
+        </div>
+        <p id="yearText">© 2025 All Rights Reserved</p>
+    </footer>
+
+    <!-- MODALS -->
+    <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+    <div id="nameModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="nameTitle" data-lang="fullname">Full Name</h2>
+            <p data-lang="mName">Mening ismim Nosirjon, familiyam Ruzmetov. Men web dasturlash sohasida o‘qiyapman.</p>
+        </div>
+    </div>
+
+    <div id="ageModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="ageTitle" data-lang="age">Age</h2>
+            <p data-lang="mAge">Yoshim 20 da.</p>
+        </div>
+    </div>
+
+    <div id="dobModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="dobTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="dobTitle" data-lang="dob">Date of Birth</h2>
+            <p data-lang="mDob">Men 2005-yil 2-dekabrda tug‘ilganman.</p>
+        </div>
+    </div>
+
+    <div id="genderModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="genderTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="genderTitle" data-lang="gender">Gender</h2>
+            <p data-lang="mGender">Jinsim erkak.</p>
+        </div>
+    </div>
+
+    <div id="nationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="nationTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="nationTitle" data-lang="nationality">Nationality</h2>
+            <p data-lang="mNation">Millatim o‘zbek.</p>
+        </div>
+    </div>
+
+    <div id="locationModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="locationTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="locationTitle" data-lang="location">Location</h2>
+            <p data-lang="mLocation">Men O‘zbekiston poytaxti Toshkent shahrida yashayman.</p>
+        </div>
+    </div>
+
+    <div id="langsModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="langsTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="langsTitle" data-lang="languages">Languages</h2>
+            <p data-lang="mLangs">Men o‘zbek, rus va ingliz tillarida ravon gaplasha olaman.</p>
+        </div>
+    </div>
+
+    <div id="coffeeModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="coffeeTitle">
+        <div class="modal-content">
+            <button class="close" data-close aria-label="Close modal">✕</button>
+            <h2 id="coffeeTitle" data-lang="coffee">Drunk Coffee Cups</h2>
+            <p data-lang="mCoffee">Men 300 finjondan ortiq kofe ichganman ☕</p>
+        </div>
+    </div>
+
+
+</body>
+
+</html>
